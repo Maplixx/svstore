@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Virtual - Roblox & Contas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6d28d9; /* Roxo Profundo */
+            --secondary: #3b82f6; /* Azul Vibrante */
+            --glass-bg: rgba(20, 20, 40, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0f0c29;
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Fundo Animado (Bolhas de cor) */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: moveBlob 10s infinite alternate;
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--primary); }
+        .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: var(--secondary); animation-delay: -5s; }
+
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Estilo Liquid Glass (Vidro) */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Container Principal */
+        .app-container {
+            width: 95%;
+            max-width: 1200px;
+            height: 90vh;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Tela de Login */
+        #login-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1, h2 { margin-bottom: 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(109, 40, 217, 0.3);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-right: 1px solid var(--glass-border);
+        }
+
+        .user-profile {
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 auto 10px;
+            background-image: url('https://api.dicebear.com/7.x/avataaars/svg?seed=Felix'); 
+            border: 3px solid var(--secondary);
+        }
+
+        .menu-item {
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Conteúdo Principal */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Produtos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 15px;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 120px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        /* Modal de Recarga */
+        #recharge-modal {
+            display: none; /* Escondido por padrão */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 50;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .status-msg {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .status-success { background: rgba(0, 255, 0, 0.2); color: #4ade80; display: block;}
+        .status-wait { background: rgba(255, 255, 0, 0.2); color: #facc15; display: block;}
+
+        /* Utilitários */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+    </style>
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div id="login-screen" class="glass-panel">
+        <div class="login-box">
+            <h1 style="color: var(--secondary);">LOJA STORE</h1>
+            <p style="margin-bottom: 30px; opacity: 0.7;">Acesse para comprar Pets e Contas</p>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <button class="btn" style="background: rgba(255,255,255,0.1);" onclick="toggleAuth('login')">Login</button>
+                <button class="btn" style="background: rgba(255,255,255,0.1);" onclick="toggleAuth('register')">Cadastro</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleLogin(event)">
+                <input type="email" placeholder="Seu E-mail" required>
+                <input type="password" placeholder="Sua Senha" required>
+                <button type="submit" class="btn">ENTRAR</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-dashboard" class="app-container glass-panel hidden">
+        
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar"></div>
+                <h3 id="user-name-display">Cliente</h3>
+                <p style="color: #4ade80; font-weight: bold;">R$ <span id="user-balance">0,00</span></p>
+            </div>
+
+            <nav>
+                <div class="menu-item active" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Início
+                </div>
+                <div class="menu-item" onclick="showPage('recharge')">
+                    <i class="fas fa-wallet"></i> Recarregar Saldo
+                </div>
+                <div class="menu-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="page-home">
+                <h2>🔥 Destaques da Loja</h2>
+                <br>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-img"><i class="fas fa-dragon"></i></div>
+                        <h4>Pet Lendário</h4>
+                        <p style="opacity: 0.6; font-size: 0.9rem;">Roblox / Adopt Me</p>
+                        <h3 style="color: var(--secondary); margin: 10px 0;">R$ 25,00</h3>
+                        <button class="btn" style="padding: 8px;">Comprar</button>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img"><i class="fas fa-user-ninja"></i></div>
+                        <h4>Conta Blox Fruits</h4>
+                        <p style="opacity: 0.6; font-size: 0.9rem;">Level Max + Itens</p>
+                        <h3 style="color: var(--secondary); margin: 10px 0;">R$ 50,00</h3>
+                        <button class="btn" style="padding: 8px;">Comprar</button>
+                    </div>
+                     <div class="product-card">
+                        <div class="product-img"><i class="fas fa-gem"></i></div>
+                        <h4>Gemas Pet Sim 99</h4>
+                        <p style="opacity: 0.6; font-size: 0.9rem;">1 Bilhão de Gemas</p>
+                        <h3 style="color: var(--secondary); margin: 10px 0;">R$ 10,00</h3>
+                        <button class="btn" style="padding: 8px;">Comprar</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-recharge" class="hidden">
+                <h2>💸 Adicionar Saldo</h2>
+                <p style="opacity: 0.7;">Envie o PIX e anexe o comprovante para liberação automática.</p>
+                <br>
+                
+                <div class="glass-panel" style="padding: 30px; max-width: 500px;">
+                    <form onsubmit="submitProof(event)">
+                        <label>Nome Completo (Titular do PIX)</label>
+                        <input type="text" id="proof-name" placeholder="Ex: João Silva" required>
+
+                        <label>CPF do Pagador</label>
+                        <input type="text" id="proof-cpf" placeholder="000.000.000-00" required>
+
+                        <div style="text-align: center; margin: 20px 0; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <p style="color: var(--secondary); font-weight: bold;">CHAVE PIX (Copia e Cola)</p>
+                            <input type="text" value="sua-chave-pix-aqui@email.com" readonly style="text-align: center; margin-top: 10px;">
+                        </div>
+
+                        <label>Anexar Comprovante</label>
+                        <input type="file" id="proof-file" accept="image/*" required>
+
+                        <button type="submit" class="btn">ENVIAR COMPROVANTE</button>
+                    </form>
+
+                    <div id="proof-status" class="status-msg hidden"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // --- Lógica Simples para Teste de Interface ---
+
+        function handleLogin(e) {
+            e.preventDefault();
+            // Simulação: Apenas esconde login e mostra dashboard
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-dashboard').classList.remove('hidden');
+            document.getElementById('app-dashboard').classList.add('flex');
+        }
+
+        function logout() {
+            document.getElementById('app-dashboard').classList.add('hidden');
+            document.getElementById('app-dashboard').classList.remove('flex');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function showPage(pageId) {
+            // Esconde todas as seções
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-recharge').classList.add('hidden');
+            
+            // Remove active do menu
+            document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+
+            // Mostra a selecionada
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            
+            // Atualiza menu (simplificado para demo)
+            if(pageId === 'home') document.querySelectorAll('.menu-item')[0].classList.add('active');
+            if(pageId === 'recharge') document.querySelectorAll('.menu-item')[1].classList.add('active');
+        }
+
+        function submitProof(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const statusDiv = document.getElementById('proof-status');
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            btn.disabled = true;
+
+            // Simulação de envio para Webhook
+            setTimeout(() => {
+                btn.innerHTML = 'ENVIAR COMPROVANTE';
+                btn.disabled = false;
+                
+                statusDiv.innerHTML = "✅ Comprovante enviado! Aguarde o processamento (pode levar alguns instantes).";
+                statusDiv.className = "status-msg status-success";
+                
+                // Limpar form
+                e.target.reset();
+            }, 2000);
+        }
+
+        function toggleAuth(type) {
+            const btn = document.querySelector('#auth-form button');
+            if(type === 'register') btn.innerText = 'CADASTRAR';
+            else btn.innerText = 'ENTRAR';
+        }
+    </script>
+</body>
+</html>
